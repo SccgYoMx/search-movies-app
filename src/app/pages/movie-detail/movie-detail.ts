@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { MovieStore } from '../../signals/movie.store';
 
 @Component({
   selector: 'app-movie-detail',
@@ -7,5 +8,5 @@ import { Component } from '@angular/core';
   styleUrl: './movie-detail.scss'
 })
 export class MovieDetail {
-
+  constructor(public store: MovieStore) { }
 }

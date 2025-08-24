@@ -1,2 +1,32 @@
-<p>movie-search works!</p>
+@if (store.movieDetail()){
 <app-movie-detail></app-movie-detail>
+} @if (!store.movieDetail()){
+<div class="container-search-movies">
+  <mat-form-field class="search-form-field">
+    <mat-label>Movie to search</mat-label>
+    <input matInput type="text" [(ngModel)]="store.searchText" />
+    @if (store.searchText()) {
+    <button matSuffix matIconButton aria-label="Clear" (click)="clear()">
+      <mat-icon>close</mat-icon>
+    </button>
+    }
+  </mat-form-field>
+  <div class="container-list-movies">
+    @for(movie of store.movies(); track movie.imdbID) {
+    <mat-card appearance="outlined">
+      <mat-card-header>
+        <mat-card-title>{{ movie.Title }}</mat-card-title>
+      </mat-card-header>
+      <img mat-card-image src="{{ movie.Poster }}" />
+      <mat-card-content>
+        <p>{{ movie.Year }} - {{ movie.Type }}</p>
+        <p>ID: {{ movie.imdbID }}</p>
+      </mat-card-content>
+      <mat-card-actions>
+        <button matButton (click)="store.getMovieDetails(movie.Title)">Details</button>
+      </mat-card-actions>
+    </mat-card>
+    }
+  </div>
+</div>
+}

@@ -1,1 +1,50 @@
-<p>movie-detail works!</p>
+<!-- store.movieDetail()?-detail.component.html -->
+<main class="container">
+  <!-- Columna izquierda: Poster -->
+  <section class="card">
+    <div class="poster-wrap">
+      <img [src]="store.movieDetail()?.Poster" [alt]="store.movieDetail()?.Title" class="poster" />
+    </div>
+  </section>
+
+  <!-- Columna derecha: Info -->
+  <section class="card">
+    <div class="meta">
+      <div class="header">
+        <h1 class="title">{{ store.movieDetail()?.Title }}</h1>
+        <span class="year badge">{{ store.movieDetail()?.Year }}</span>
+      </div>
+
+      <div class="grid">
+        <div>
+          <div class="label">Director</div>
+          <div class="value">{{ store.movieDetail()?.Director }}</div>
+        </div>
+        <div>
+          <div class="label">Actores</div>
+          <div class="value">{{ store.movieDetail()?.Actors }}</div>
+        </div>
+        <div>
+          <div class="label">Género</div>
+          <div class="chips">
+            <span class="chip">{{ store.movieDetail()?.Genre }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="synopsis">
+      <h2>Sinopsis</h2>
+      <p>{{ store.movieDetail()?.Plot }}</p>
+    </div>
+    <div class="actions" style="margin-top: 20px">
+      <button
+        (click)="store.movieDetail.set(null)"
+        class="watch-btn"
+        [disabled]="store.movieDetail() === null"
+      >
+        back
+      </button>
+    </div>
+  </section>
+</main>
